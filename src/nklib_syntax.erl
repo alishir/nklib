@@ -484,8 +484,8 @@ parse_fun_res(Res, Key, Val, Parse) ->
         {error, Error} ->
             {error, Error};
         {'EXIT', Error} ->
-            lager:warning("NkLIB Syntax: error calling syntax fun for "
-                          "(~s, ~p) ~p", [Key, Val, Error]),
+            _ = lager:warning("NkLIB Syntax: error calling syntax fun for "
+			      "(~s, ~p) ~p", [Key, Val, Error]),
             error(fun_call_error);
         false ->
             {error, syntax}
